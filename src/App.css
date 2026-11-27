@@ -8,24 +8,25 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f4f7f6;
   color: #333;
-  line-height: 1.6;
+  line-height: 1.5;
+  color-scheme: light; /* Memaksa input & kalender tetap terang agar serasi dengan kartu putih */
 }
 
 .container {
-  max-width: 1000px;
+  max-width: 1180px; /* Diperlebar dari 1000px agar kolom tabel tidak sempit */
   margin: 30px auto;
   padding: 0 20px;
 }
 
 .header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
   color: #1e293b;
 }
 
 .layout-grid {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 340px 1fr; /* Form tetap 340px, sisanya penuh untuk tabel */
   gap: 24px;
   align-items: start;
 }
@@ -33,7 +34,7 @@ body {
 .card {
   background: #ffffff;
   padding: 24px;
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
@@ -41,7 +42,8 @@ body {
   margin-bottom: 16px;
   color: #0f172a;
   border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
+  font-size: 18px;
 }
 
 .form-group {
@@ -53,20 +55,22 @@ body {
 .form-group input {
   width: 100%;
   padding: 10px 12px;
+  background-color: #ffffff;
+  color: #1e293b;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 14px;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus {
   outline: none;
   border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* Tambahan: Gaya input Kode Siswa saat dikunci (mode edit) */
 .form-group input:disabled {
-  background-color: #e2e8f0;
+  background-color: #f1f5f9;
   color: #64748b;
   cursor: not-allowed;
 }
@@ -75,7 +79,7 @@ body {
   background-color: #2563eb;
   color: white;
   border: none;
-  padding: 12px;
+  padding: 11px;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
@@ -91,12 +95,11 @@ body {
   cursor: not-allowed;
 }
 
-/* Tambahan: Tombol Batal Edit di form */
 .btn-secondary {
   background-color: #64748b;
   color: white;
   border: none;
-  padding: 12px;
+  padding: 11px;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
@@ -115,27 +118,38 @@ body {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 600px;
 }
 
 th, td {
-  padding: 12px 14px;
+  padding: 12px 12px;
   text-align: left;
   border-bottom: 1px solid #e2e8f0;
   font-size: 14px;
+  vertical-align: middle; /* Menjaga semua isi sel sejajar di tengah secara vertikal */
 }
 
 th {
   background-color: #f8fafc;
   font-weight: 600;
   color: #475569;
+  white-space: nowrap; /* Header tabel tidak terpotong ke bawah */
+}
+
+/* Mencegah tanggal lahir terpotong menjadi 2 baris */
+td:nth-child(4) {
+  white-space: nowrap;
 }
 
 tr:hover {
-  background-color: #f1f5f9;
+  background-color: #f8fafc;
 }
 
-/* Tambahan: Tombol Edit di tabel */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .btn-warning {
   background-color: #f59e0b;
   color: white;
@@ -143,6 +157,7 @@ tr:hover {
   padding: 6px 12px;
   border-radius: 5px;
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s;
 }
@@ -158,6 +173,7 @@ tr:hover {
   padding: 6px 12px;
   border-radius: 5px;
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s;
 }
@@ -193,7 +209,7 @@ tr:hover {
   font-style: italic;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .layout-grid {
     grid-template-columns: 1fr;
   }

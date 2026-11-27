@@ -1,7 +1,6 @@
 import axios from 'axios';
 
 function TabelSiswa({ dataSiswa, loading, onDataDeleted, onEdit, onNotify }) {
-  // Perbaikan: parameter diubah dari (nim) menjadi (kode_siswa) agar tidak error
   const handleDelete = async (kode_siswa) => {
     if (!window.confirm(`Yakin ingin menghapus siswa dengan Kode Siswa ${kode_siswa}?`)) return;
 
@@ -52,13 +51,15 @@ function TabelSiswa({ dataSiswa, loading, onDataDeleted, onEdit, onNotify }) {
                     <td>{mhs.alamat_siswa}</td>
                     <td>{formatTanggal(mhs.tgl_lahir)}</td>
                     <td>{mhs.jurusan}</td>
-                    <td style={{ display: 'flex', gap: '8px' }}>
-                      <button onClick={() => onEdit(mhs)} className="btn-warning">
-                        Edit
-                      </button>
-                      <button onClick={() => handleDelete(mhs.kode_siswa)} className="btn-danger">
-                        Hapus
-                      </button>
+                    <td>
+                      <div className="action-buttons">
+                        <button onClick={() => onEdit(mhs)} className="btn-warning">
+                          Edit
+                        </button>
+                        <button onClick={() => handleDelete(mhs.kode_siswa)} className="btn-danger">
+                          Hapus
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
