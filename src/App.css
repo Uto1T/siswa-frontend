@@ -9,26 +9,19 @@ body {
   background-color: #f4f7f6;
   color: #333;
   line-height: 1.5;
-  color-scheme: light; /* Memaksa input & kalender tetap terang agar serasi dengan kartu putih */
+  color-scheme: light;
 }
 
 .container {
-  max-width: 1180px; /* Diperlebar dari 1000px agar kolom tabel tidak sempit */
-  margin: 30px auto;
+  max-width: 1050px;
+  margin: 36px auto;
   padding: 0 20px;
 }
 
 .header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   color: #1e293b;
-}
-
-.layout-grid {
-  display: grid;
-  grid-template-columns: 340px 1fr; /* Form tetap 340px, sisanya penuh untuk tabel */
-  gap: 24px;
-  align-items: start;
 }
 
 .card {
@@ -38,18 +31,99 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.card h3 {
+/* Header tabel dengan tombol + Tambah Siswa di kanan */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
-  color: #0f172a;
+  padding-bottom: 12px;
   border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 10px;
+}
+
+.table-header h3 {
+  color: #0f172a;
   font-size: 18px;
+}
+
+.btn-add {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+/* Modal Pop-up Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 1000;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 440px;
+}
+
+.modal-card {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.modal-header h3 {
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.btn-close:hover {
+  color: #0f172a;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
 }
 
 .form-group input {
@@ -75,11 +149,18 @@ body {
   cursor: not-allowed;
 }
 
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
 .btn-primary {
   background-color: #2563eb;
   color: white;
   border: none;
-  padding: 11px;
+  padding: 10px 16px;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
@@ -99,7 +180,7 @@ body {
   background-color: #64748b;
   color: white;
   border: none;
-  padding: 11px;
+  padding: 10px 16px;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
@@ -121,21 +202,20 @@ table {
 }
 
 th, td {
-  padding: 12px 12px;
+  padding: 12px 14px;
   text-align: left;
   border-bottom: 1px solid #e2e8f0;
   font-size: 14px;
-  vertical-align: middle; /* Menjaga semua isi sel sejajar di tengah secara vertikal */
+  vertical-align: middle;
 }
 
 th {
   background-color: #f8fafc;
   font-weight: 600;
   color: #475569;
-  white-space: nowrap; /* Header tabel tidak terpotong ke bawah */
+  white-space: nowrap;
 }
 
-/* Mencegah tanggal lahir terpotong menjadi 2 baris */
 td:nth-child(4) {
   white-space: nowrap;
 }
@@ -207,10 +287,4 @@ tr:hover {
   padding: 20px;
   color: #64748b;
   font-style: italic;
-}
-
-@media (max-width: 900px) {
-  .layout-grid {
-    grid-template-columns: 1fr;
-  }
 }

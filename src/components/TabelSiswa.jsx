@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-function TabelSiswa({ dataSiswa, loading, onDataDeleted, onEdit, onNotify }) {
+function TabelSiswa({ dataSiswa, loading, onDataDeleted, onAddClick, onEdit, onNotify }) {
   const handleDelete = async (kode_siswa) => {
     if (!window.confirm(`Yakin ingin menghapus siswa dengan Kode Siswa ${kode_siswa}?`)) return;
 
@@ -15,12 +15,18 @@ function TabelSiswa({ dataSiswa, loading, onDataDeleted, onEdit, onNotify }) {
 
   const formatTanggal = (tgl) => {
     if (!tgl) return '-';
-    return String(tgl).slice(0, 10); // Memastikan format bersih YYYY-MM-DD
+    return String(tgl).slice(0, 10);
   };
 
   return (
     <div className="card">
-      <h3>Daftar Siswa</h3>
+      <div className="table-header">
+        <h3>Daftar Siswa</h3>
+        <button onClick={onAddClick} className="btn-primary btn-add">
+          + Tambah Siswa
+        </button>
+      </div>
+
       {loading ? (
         <p className="loading-text">Memuat data Siswa...</p>
       ) : (
